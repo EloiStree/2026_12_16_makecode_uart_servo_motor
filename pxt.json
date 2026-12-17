@@ -1,0 +1,32 @@
+{
+    "name": "2026_12_16_makecode_uart_servo_motor",
+    "description": "",
+    "dependencies": {
+        "core": "*",
+        "microphone": "*",
+        "bluetooth": "*",
+        "pxt-max7219_8x8": "github:alankrantas/pxt-max7219_8x8#v0.0.3",
+        "HT16K33_Alnum4": "github:tinkertanker/pxt-alphanumeric-ht16k33#v1.1.0",
+        "CubeBit": "github:4tronix/cubebit#v1.1.2",
+        "ContinuousServo": "github:tinkertanker/pxt-continuous-servo#v0.0.6",
+        "CODO": "github:codomicrobit/pxt-codo#34cd06a090f80a1b659d83d07d7aa1a38447bb28",
+        "pxt-kitronik-servo-lite": "github:kitronikltd/pxt-kitronik-servo-lite#v1.0.9"
+    },
+    "files": [
+        "main.blocks",
+        "main.ts",
+        "README.md",
+        "main.py"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "targetVersions": {
+        "target": "9.0.13",
+        "targetId": "microbit"
+    },
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "blocksprj"
+}
