@@ -7,10 +7,22 @@ function set_pulse () {
     pins.servoSetPulse(AnalogPin.P2, 20000)
 }
 bluetooth.onBluetoothConnected(function () {
-	
+    basic.showLeds(`
+        # # # # #
+        . . . . .
+        . . . . .
+        . . . . .
+        . . . . .
+        `)
 })
 bluetooth.onBluetoothDisconnected(function () {
-	
+    basic.showLeds(`
+        . # . . .
+        . # . . .
+        . . . . .
+        . . . . .
+        # # # # #
+        `)
 })
 input.onButtonPressed(Button.A, function () {
     servo_full_forward()
@@ -60,14 +72,32 @@ function servo_full_backward () {
 input.onLogoEvent(TouchButtonEvent.Pressed, function () {
     servo_full_stop()
 })
+let frame_count_led = 0
 let last_line_length = 0
 let last_line_received = ""
 bluetooth.startUartService()
 bluetooth.setTransmitPower(7)
 basic.clearScreen()
+basic.showLeds(`
+    . . . . .
+    . . . . .
+    # # # # #
+    . . . . .
+    . . . . .
+    `)
+basic.forever(function () {
+    basic.pause(20)
+    frame_count_led += 1
+    if (frame_count_led > 255) {
+        frame_count_led = 0
+    }
+    led.plotBrightness(4, 1, frame_count_led)
+})
 basic.forever(function () {
     basic.pause(20)
     pins.digitalWritePin(DigitalPin.P0, 0)
+    led.plot(0, 1)
     basic.pause(20)
     pins.digitalWritePin(DigitalPin.P0, 1)
+    led.unplot(0, 1)
 })
